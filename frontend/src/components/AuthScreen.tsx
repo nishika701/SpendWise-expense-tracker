@@ -152,17 +152,17 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
 
         <div className="relative z-10 p-10 max-w-lg space-y-4">
           <h1 className="font-display text-4xl font-semibold leading-tight tracking-tight text-white">
-            Every personal expense, organized in one quiet ledger.
+            Every personal expense, organized in one calm place.
           </h1>
           <p className="text-base text-slate-200/90 leading-relaxed">
-            Track spending by category, compare monthly totals, filter by date range, and edit entries inline. Your account is secured with JWT authentication and synced to the cloud.
+            See where your money goes at a glance, follow monthly trends, and keep your personal budget on track without the clutter.
           </p>
           <div className="pt-4 border-t border-white/15 flex items-center gap-4 text-xs text-slate-300">
-            <span>JWT Secured</span>
+            <span>Smart Categories</span>
             <span aria-hidden="true">·</span>
-            <span>User-Scoped Ledgers</span>
+            <span>Monthly Insights</span>
             <span aria-hidden="true">·</span>
-            <span>CSV Export</span>
+            <span>Private &amp; Secure</span>
           </div>
         </div>
       </div>
@@ -193,8 +193,8 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
             </h2>
             <p className="text-sm text-slate-600 dark:text-slate-400">
               {mode === 'login'
-                ? 'Access your personal ledger, filters, and monthly summaries.'
-                : 'Start a fresh expense ledger scoped exclusively to your email.'}
+                ? 'Welcome back. View your spending, trends, and monthly summaries.'
+                : 'Set up your private expense tracker in just a few seconds.'}
             </p>
           </div>
 
@@ -379,7 +379,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
         </div>
 
         <p className="text-xs text-slate-500 dark:text-slate-500">
-          Powered by Spring Boot, PostgreSQL, and stateless JWT authentication.
+          Your personal finances, kept private and accessible anywhere.
         </p>
       </div>
     </div>
