@@ -4,13 +4,13 @@ SpendWise is a full-stack personal expense tracker with a **Spring Boot REST API
 
 ## Live Deployment
 
-- **Frontend (Vercel):** [spendwise-expense-tracker-bice.vercel.app](https://spendwise-expense-tracker-bice.vercel.app)
-- **Backend & PostgreSQL (Railway):** Hosted as a containerized Spring Boot service connected to managed PostgreSQL
+- **Frontend:** Vercel (`spendwise-expense-tracker-bice.vercel.app`) or Render Static Site
+- **Backend & PostgreSQL (Render):** Hosted as a containerized Spring Boot service (`Dockerfile`) connected to managed PostgreSQL
 
 ## Features
 
 ### Frontend
-- **Authentication:** Sign In & Create Account flow with JWT persistence and automatic session expiration handling (`401` auto-logout)
+- **Authentication:** Sign In, Create Account, and one-click **Try Demo Account** flow with JWT persistence and automatic session expiration handling (`401` auto-logout)
 - **Overview Dashboard:** Monthly spend metrics, month-over-month comparison, 6-month trend chart, and category breakdown
 - **Expenses Ledger:** Search by title, filter by category or date range, sort by date/amount/title/category/id, inline cell editing, detail drawer, delete confirmation, and CSV export
 - **Categories & Monthly Views:** Interactive Recharts visualizations and month-by-month drill-downs
@@ -18,7 +18,8 @@ SpendWise is a full-stack personal expense tracker with a **Spring Boot REST API
 - **Keyboard Shortcut:** Press `N` anywhere outside inputs to quickly add an expense
 
 ### Backend
-- User registration and login with BCrypt password hashing and stateless JWT authentication
+- User registration, login, and instant demo login (`POST /api/v1/auth/demo`) with BCrypt password hashing and stateless JWT authentication
+- Automatic demo data seeding (`DemoDataInitializer`) with a demo user (`demo@spendwise.app` / `demo1234`) and 6 months of sample expenses
 - Expense CRUD endpoints (`POST`, `GET`, `PUT`, `PATCH`, `DELETE`) strictly scoped to the authenticated user
 - Server-side filtering by category or date range, sorting, title search, monthly totals, and category totals
 - DTO-based responses (`ExpenseResponseDTO`) so user credentials are never exposed
@@ -41,11 +42,13 @@ SpendWise is a full-stack personal expense tracker with a **Spring Boot REST API
 
 ```text
 SpendWise-expense-tracker-main/
+├── Dockerfile                       # Multi-stage Docker build for Spring Boot backend
+├── render.yaml                      # Render Blueprint (PostgreSQL + Backend + Frontend)
 ├── ExpenseTracker/                  # Spring Boot REST API
-│   ├── Dockerfile
 │   ├── pom.xml
 │   └── src/main/
 │       ├── java/com/SpendWise/ExpenseTracker/
+│       │   ├── config/              # DemoDataInitializer
 │       │   ├── controller/
 │       │   ├── dto/
 │       │   ├── exception/
@@ -111,10 +114,23 @@ npm run dev
 
 The app opens on `http://localhost:5173` and proxies `/api` requests to `http://localhost:8080`.
 
-To point the frontend to a deployed backend (e.g. on Vercel), set:
+To point the frontend to a deployed backend (e.g. on Render or Vercel), set:
 ```env
-VITE_API_URL=https://your-backend-domain.up.railway.app/api/v1
+VITE_API_URL=https://your-backend-service.onrender.com/api/v1
 ```
+
+## Deploying on Render
+
+1. Push your repository to GitHub.
+2. In the Render Dashboard, either:
+   - Click **New → Blueprint** and select this repository to provision PostgreSQL, the Docker backend, and the static frontend from `render.yaml`, **or**
+   - Open your existing `spendwise-backend` Docker service and trigger **Manual Deploy → Deploy latest commit**.
+3. Ensure these environment variables are set on the backend service:
+   - `DB_URL`: `jdbc:postgresql://<host>:<port>/<database>` *(use JDBC format, not `postgres://`)*
+   - `DB_USERNAME`: PostgreSQL username
+   - `DB_PASSWORD`: PostgreSQL password
+   - `PORT`: `8080`
+4. Set `VITE_API_URL` on the frontend service to `https://<your-backend>.onrender.com/api/v1`.
 
 ## API Endpoints
 
@@ -123,6 +139,7 @@ VITE_API_URL=https://your-backend-domain.up.railway.app/api/v1
 | --- | --- | --- | --- |
 | `POST` | `/api/v1/auth/register` | Register a new user (`username`, `email`, `password`) | No |
 | `POST` | `/api/v1/auth/login` | Login and receive a JWT token | No |
+| `POST` | `/api/v1/auth/demo` | Sign in as the seeded demo user and receive a JWT token | No |
 
 ### Expenses
 | Method | Endpoint | Description | Auth Required |
