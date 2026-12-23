@@ -64,9 +64,10 @@ public class SecurityConfig {
 
         CorsConfiguration configuration = new CorsConfiguration();
 
-        configuration.setAllowedOrigins(List.of(
+        configuration.setAllowedOriginPatterns(List.of(
                 "http://localhost:5173",
-                "https://spendwise-expense-tracker-bice.vercel.app"
+                "https://spendwise-expense-tracker-bice.vercel.app",
+                "https://*.onrender.com"
         ));
 
         configuration.setAllowedMethods(List.of(

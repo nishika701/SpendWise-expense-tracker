@@ -151,6 +151,11 @@ export const authApi = {
         password: data.password,
       }),
     }),
+
+  demoLogin: () =>
+    request<string>('/auth/demo', {
+      method: 'POST',
+    }),
 };
 
 export const expenseApi = {

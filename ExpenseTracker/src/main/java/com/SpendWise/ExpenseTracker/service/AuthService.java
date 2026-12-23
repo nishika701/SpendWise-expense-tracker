@@ -1,5 +1,6 @@
 package com.SpendWise.ExpenseTracker.service;
 
+import com.SpendWise.ExpenseTracker.config.DemoDataInitializer;
 import com.SpendWise.ExpenseTracker.dto.AuthRequestDTO;
 import com.SpendWise.ExpenseTracker.model.User;
 import com.SpendWise.ExpenseTracker.repository.UserRepository;
@@ -45,5 +46,11 @@ public class AuthService {
             throw new RuntimeException("Invalid email or password");
         }
         return jwtUtil.generateToken(user.getEmail(), user.getUsername());   // pass username too
+    }
+
+    public String loginDemo(){
+        User demoUser = userRepository.findByEmail(DemoDataInitializer.DEMO_EMAIL)
+                .orElseThrow(() -> new RuntimeException("Demo user is not available"));
+        return jwtUtil.generateToken(demoUser.getEmail(), demoUser.getUsername());
     }
 }

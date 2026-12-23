@@ -2,7 +2,8 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/ExpenseTracker.iml" filepath="$PROJECT_DIR$/.idea/ExpenseTracker.iml" />
+      <module fileurl="file://$PROJECT_DIR$/ExpenseTracker/ExpenseTracker.iml" filepath="$PROJECT_DIR$/ExpenseTracker/ExpenseTracker.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/SpendWise-expense-tracker-main.iml" filepath="$PROJECT_DIR$/.idea/SpendWise-expense-tracker-main.iml" />
     </modules>
   </component>
 </project>

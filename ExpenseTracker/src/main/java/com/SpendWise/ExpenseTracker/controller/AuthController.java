@@ -33,6 +33,12 @@ public class AuthController {
         return ResponseEntity.ok(token);
     }
 
+    @PostMapping("/demo")
+    public ResponseEntity<String> loginDemo(){
+        String token = authService.loginDemo();
+        return ResponseEntity.ok(token);
+    }
+
 }
 
 /*

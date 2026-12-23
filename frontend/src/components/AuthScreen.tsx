@@ -25,6 +25,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
   const [formError, setFormError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [demoLoading, setDemoLoading] = useState(false);
   const [imgFailed, setImgFailed] = useState(false);
 
   const switchMode = (next: 'login' | 'register') => {
@@ -92,6 +93,37 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
       setFormError(err instanceof Error ? err.message : 'Unable to reach server.');
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  const handleDemoLogin = async () => {
+    setFormError(null);
+    setSuccessMessage(null);
+    setDemoLoading(true);
+    try {
+      const rawToken = await authApi.demoLogin();
+      const token =
+        typeof rawToken === 'string'
+          ? rawToken.trim()
+          : (rawToken as unknown as { token?: string })?.token?.trim() || '';
+
+      if (!token) {
+        setFormError('Invalid response received from server.');
+        return;
+      }
+
+      saveStoredToken(token);
+      const profile = getUserProfileFromToken(token) ?? {
+        id: 'demo@spendwise.app',
+        name: 'Demo User',
+        email: 'demo@spendwise.app',
+        createdAt: new Date().toISOString().slice(0, 10),
+      };
+      onAuthenticated(profile, token);
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : 'Unable to start demo session.');
+    } finally {
+      setDemoLoading(false);
     }
   };
 
@@ -308,7 +340,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
 
             <button
               type="submit"
-              disabled={submitting}
+              disabled={submitting || demoLoading}
               className="w-full inline-flex items-center justify-center gap-2 rounded-md bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 disabled:opacity-60 text-white dark:text-slate-900 text-sm font-medium py-2.5 px-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-slate-900 dark:focus-visible:ring-white"
             >
               <span>
@@ -323,6 +355,27 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
               <ArrowRight className="h-4 w-4" />
             </button>
           </form>
+
+          {mode === 'login' && (
+            <div className="mt-5">
+              <div className="relative flex items-center justify-center mb-4">
+                <div className="border-t border-slate-200 dark:border-slate-800 w-full" />
+                <span className="bg-[#F8F9FA] dark:bg-[#0A0D12] px-3 text-xs text-slate-400 shrink-0">
+                  or explore with sample data
+                </span>
+                <div className="border-t border-slate-200 dark:border-slate-800 w-full" />
+              </div>
+              <button
+                type="button"
+                onClick={handleDemoLogin}
+                disabled={submitting || demoLoading}
+                className="w-full inline-flex items-center justify-center gap-2 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131B24] hover:bg-slate-50 dark:hover:bg-slate-800/70 disabled:opacity-60 text-slate-800 dark:text-slate-100 text-sm font-medium py-2.5 px-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]"
+              >
+                <User className="h-4 w-4 text-[#0F766E]" />
+                <span>{demoLoading ? 'Launching demo...' : 'Try Demo Account'}</span>
+              </button>
+            </div>
+          )}
         </div>
 
         <p className="text-xs text-slate-500 dark:text-slate-500">
