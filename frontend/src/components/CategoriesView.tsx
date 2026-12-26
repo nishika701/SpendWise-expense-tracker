@@ -113,6 +113,12 @@ export const CategoriesView: React.FC<CategoriesViewProps> = ({
                   fontSize: '12px',
                   color: theme === 'dark' ? '#F1F5F9' : '#0F172A',
                 }}
+                labelStyle={{
+                  color: theme === 'dark' ? '#F1F5F9' : '#0F172A',
+                }}
+                itemStyle={{
+                  color: theme === 'dark' ? '#E2E8F0' : '#0F172A',
+                }}
                 formatter={(value) => [formatCurrency(Number(value ?? 0), currency), 'Total']}
               />
               <Bar
